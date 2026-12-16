@@ -24,14 +24,27 @@ It runs in any modern browser, with nothing to install.
 | 🔭 **Swarm view** | The camera zooms continuously from the Sun–Earth view into L1 (about 38×). You see the shock pass through the tetrahedron S1–S4 and the scout S5. |
 | 📡 **LIVE** | Switches to today's real feeds from NOAA SWPC (wind, magnetic field, X-rays) and NASA DONKI (CMEs). No key is needed. |
 | 📊 **Tabs** | **Validation**, **Statistics** and **Motion** show the measured numbers behind the model. The ⓘ panel (I key) lists every assumed value. |
-| ⌨️ **Keys** | **F** for fullscreen, **I** for the info panel; drag the 3D inset to rotate it. |
+| 🎬 **Tour** (v12) | **▶ Tour** in the footer (or **T**) walks through one event in nine stops: eruption, first forecast, L5 imager, S5 decision, zoom into L1, S1 contact, 3D shock direction, L1 monitor, impact. Each stop shows that event's own numbers. Arrow keys or Space go forward and back, Esc ends it. |
+| 📈 **Figures** (v12) | The **Figures** tab (or **G**) draws eight paper figures from the real data in `ui/results.js` and `ui/event_priors.js`: model skill, predicted vs observed transit for 40 DONKI events, transit vs launch speed, warning gain vs sentinel distance, λ 2012–2026, the (v0, γ, w) triples, detector POD and false alarms, reliability. **Dark** or **Paper** theme; each figure downloads as SVG or PNG. |
+| 📷 **Snapshot** (v12) | The camera button (or **S**) saves the current scene as a 2× PNG with a caption, for slides. |
+| ⌨️ **Keys** | **F** fullscreen, **I** info panel, **T** tour, **G** figures, **S** snapshot; drag the 3D inset to rotate it. |
 
 Other links: [synthetic test data (`?mock`)](https://shariar165.github.io/Solar-Swarm/?mock) ·
-[archived v10](https://shariar165.github.io/Solar-Swarm/ui/archive/solar-swarm-v10.html)
+[figures (`?view=figures`)](https://shariar165.github.io/Solar-Swarm/?view=figures) · [start with the tour (`?tour`)](https://shariar165.github.io/Solar-Swarm/?tour) ·
+[v11 (unchanged)](https://shariar165.github.io/Solar-Swarm/ui/solar-swarm-v11.html) · [archived v10](https://shariar165.github.io/Solar-Swarm/ui/archive/solar-swarm-v10.html)
 
 **Contents:** [What was fixed](#what-was-fixed) · [Screenshots](#screenshots-v11) · [Run it](#run-it-needs-internet-12-h-for-the-first-download) ·
 [Honest limits](#honest-limits) · [v11 — every replay is a different event](#v11--every-replay-is-a-different-event) ·
 [Animation](#animation-introduced-in-v10-uiarchivesolar-swarm-v10html-v11-builds-on-it)
+
+## v12 — tour, paper figures, snapshot
+
+`ui/solar-swarm-v12.html` is v11 with three additions; the physics (`ui/ss-physics-v11.js`) and
+the data are the same, and `ui/solar-swarm-v11.html` is unchanged. The figures live in
+`ui/ss-figures-v12.js` (no DOM, also runs in Node). `node tests/js/figures.js` builds all eight in
+both themes and checks them (no NaN, well-formed SVG); `node tests/js/figures.js mock` does the same
+with the synthetic data. The Python suite runs both (`FigureChecks` in `tests/test_montecarlo.py`).
+A figure whose data the pipeline has not written yet shows a note instead of a chart.
 
 ## What was fixed
 

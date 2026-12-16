@@ -70,5 +70,15 @@ class BrowserModelChecks(unittest.TestCase):
         self.assertTrue(.9 < cov < .99 and math.isfinite(cov))
 
 
+@unittest.skipUnless(NODE, "node not installed")
+class FigureChecks(unittest.TestCase):
+    """tests/js/figures.js: every v12 paper figure builds from the committed data, in both themes,
+    with no NaN and well-formed SVG; the same with the synthetic (mock) data."""
+    def test_figures_build(self):
+        for args in ([], ["mock"]):
+            code, out, err = _node("tests/js/figures.js", *args, timeout=120)
+            self.assertEqual(code, 0, out + err)
+
+
 if __name__ == "__main__":
     unittest.main()
