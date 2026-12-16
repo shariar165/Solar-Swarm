@@ -122,6 +122,9 @@ figure.fc figcaption{font-size:12.5px;line-height:1.55;color:var(--dim);padding:
 .tour button{background:var(--deep);border:1px solid var(--rim);color:var(--ink);font:500 12px 'Saira',sans-serif;padding:5px 12px;border-radius:8px;cursor:pointer}
 .tour button.pri{background:var(--corona);color:#241703;border-color:var(--corona);font-weight:600}.tour button:disabled{opacity:.4;cursor:default}
 .tour .hint{font-size:11px;color:var(--faint)}
+.tour button{min-height:32px}.fbtn button{min-height:28px}
+@media(max-width:600px),(pointer:coarse){.tour .hint{display:none}.tour button{min-height:40px;padding:6px 14px}.fbtn button{min-height:36px;padding:4px 12px}}
+@media(max-width:600px){.tour{top:auto;bottom:8px;width:calc(100% - 16px);max-height:48%;overflow-y:auto;padding:12px 13px 10px}.tour h3{font-size:16px}.tour p{font-size:12.5px}}
 button.tourb{background:none;border:1px solid rgba(247,195,92,.5);color:var(--corona);border-radius:8px;font:600 12px 'Saira',sans-serif;padding:6px 12px;cursor:pointer}
 button.tourb.on{background:var(--corona);color:#241703}
 
@@ -1419,7 +1422,7 @@ $('fAll').onclick=()=>FG.figs.filter(f=>f.svg).forEach((f,i)=>setTimeout(()=>dlB
 // ---------- frame snapshot: the scene as it is on screen, as a PNG (2×) ----------
 function snapPNG(){const sv=$('scene'),r=sv.getBoundingClientRect();if(!r.width)return;
  const cl=sv.cloneNode(true),vb=sv.getAttribute('viewBox').split(/\s+/).map(Number),cs=getComputedStyle(document.documentElement);
- cl.setAttribute('xmlns',SVGNS);cl.setAttribute('width',Math.round(r.width));cl.setAttribute('height',Math.round(r.height));
+ cl.setAttribute('width',Math.round(r.width));cl.setAttribute('height',Math.round(r.height));
  const css=[...document.styleSheets].flatMap(s=>{try{return [...s.cssRules].map(x=>x.cssText)}catch(e){return []}})
   .filter(t=>/^(svg|\.sat-l|\.tk|\.tlh|\.it|\.im|\.halo|\.inbg|#gG|#in3)/.test(t)).join('\n')
   .replace(/var\(--([\w-]+)\)/g,(m,k)=>cs.getPropertyValue('--'+k).trim()||'#9396BC');
